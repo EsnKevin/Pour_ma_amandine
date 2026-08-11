@@ -1,0 +1,1006 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pour Amandine❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Poppins", Arial, sans-serif;
+            background: #fff5f7;
+            color: #3a2028;
+            overflow-x: hidden;
+        }
+
+        /* =========================
+           ÉCRAN CODE SECRET
+        ========================= */
+
+        #lockScreen {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 25px;
+
+            background:
+                radial-gradient(circle at top left, #ffd6df, transparent 35%),
+                radial-gradient(circle at bottom right, #ffc2d1, transparent 35%),
+                #fff5f7;
+        }
+
+        .lock-box {
+            width: 100%;
+            max-width: 450px;
+            background: rgba(255, 255, 255, 0.92);
+            padding: 45px 30px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(100, 30, 50, 0.15);
+            animation: lockApparition 1s ease;
+        }
+
+        @keyframes lockApparition {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .lock-icon {
+            font-size: 65px;
+            margin-bottom: 20px;
+        }
+
+        .lock-box h1 {
+            color: #8e304d;
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .lock-box p {
+            color: #765861;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        #passwordInput {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #f0c1cd;
+            border-radius: 50px;
+            outline: none;
+            text-align: center;
+            font-size: 16px;
+            color: #3a2028;
+            margin-bottom: 15px;
+            transition: 0.3s;
+        }
+
+        #passwordInput:focus {
+            border-color: #a83f5c;
+            box-shadow: 0 0 0 4px rgba(168, 63, 92, 0.1);
+        }
+
+        #passwordButton {
+            width: 100%;
+            border: none;
+            background: #a83f5c;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 10px 25px rgba(168, 63, 92, 0.25);
+        }
+
+        #passwordButton:hover {
+            transform: translateY(-3px);
+            background: #8e304d;
+        }
+
+        #errorMessage {
+            color: #b52f50;
+            margin-top: 15px;
+            min-height: 24px;
+            font-size: 14px;
+        }
+
+        /* Animation de sortie */
+
+        #lockScreen.unlocking {
+            animation: unlock 0.8s ease forwards;
+        }
+
+        @keyframes unlock {
+            to {
+                opacity: 0;
+                transform: scale(1.05);
+                visibility: hidden;
+            }
+        }
+
+        #mainContent {
+            display: none;
+        }
+
+        #mainContent.visible {
+            display: block;
+            animation: contentApparition 1s ease;
+        }
+
+        @keyframes contentApparition {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* =========================
+           CŒURS QUI TOMBENT
+        ========================= */
+
+        .hearts {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 999;
+        }
+
+        .heart {
+            position: absolute;
+            top: -50px;
+            animation: fall linear forwards;
+            opacity: 0.7;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* =========================
+           ACCUEIL
+        ========================= */
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px;
+            background:
+                radial-gradient(circle at top left, #ffd6df, transparent 35%),
+                radial-gradient(circle at bottom right, #ffc2d1, transparent 35%),
+                #fff5f7;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: apparition 1.5s ease;
+        }
+
+        @keyframes apparition {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero .small {
+            font-size: 15px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #a65368;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: clamp(45px, 9vw, 90px);
+            color: #8e304d;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            line-height: 1.7;
+            margin-bottom: 35px;
+        }
+
+        .btn {
+            display: inline-block;
+            border: none;
+            background: #a83f5c;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.3s;
+            box-shadow: 0 10px 25px rgba(168, 63, 92, 0.25);
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            background: #8e304d;
+        }
+
+        /* =========================
+           SECTIONS
+        ========================= */
+
+        section {
+            padding: 100px 20px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 42px;
+            color: #8e304d;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #8b6872;
+        }
+
+        /* =========================
+           POURQUOI JE T'AIME
+        ========================= */
+
+        .reasons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .reason {
+            background: rgba(255,255,255,0.8);
+            padding: 30px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(100, 30, 50, 0.08);
+            transition: 0.3s;
+        }
+
+        .reason:hover {
+            transform: translateY(-8px);
+        }
+
+        .reason .emoji {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .reason h3 {
+            color: #963c56;
+            margin-bottom: 10px;
+        }
+
+        .reason p {
+            color: #765861;
+            line-height: 1.6;
+        }
+
+        /* =========================
+           TIMELINE
+        ========================= */
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background: #e8a3b4;
+        }
+
+        .event {
+            position: relative;
+            width: 50%;
+            padding: 20px 40px;
+        }
+
+        .event:nth-child(odd) {
+            left: 0;
+            text-align: right;
+        }
+
+        .event:nth-child(even) {
+            left: 50%;
+        }
+
+        .event-content {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(100,30,50,.08);
+        }
+
+        .event::after {
+            content: "❤️";
+            position: absolute;
+            top: 25px;
+            right: -14px;
+            font-size: 20px;
+            background: #fff5f7;
+        }
+
+        .event:nth-child(even)::after {
+            left: -14px;
+            right: auto;
+        }
+
+        .event h3 {
+            color: #963c56;
+            margin-bottom: 8px;
+        }
+
+        .event p {
+            line-height: 1.6;
+            color: #765861;
+        }
+
+        /* =========================
+           LETTRE
+        ========================= */
+
+        .letter {
+            max-width: 750px;
+            margin: auto;
+            background: #fff;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 15px 50px rgba(100,30,50,.1);
+            line-height: 1.9;
+            font-size: 17px;
+        }
+
+        .letter p {
+            margin-bottom: 20px;
+        }
+
+        .signature {
+            text-align: right;
+            font-size: 22px;
+            color: #963c56;
+            margin-top: 30px;
+        }
+
+        /* =========================
+           QUESTION
+        ========================= */
+
+        .question {
+            text-align: center;
+        }
+
+        .question-box {
+            background: white;
+            max-width: 600px;
+            margin: auto;
+            padding: 50px 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 50px rgba(100,30,50,.1);
+        }
+
+        .question-box h2 {
+            font-size: 32px;
+            margin-bottom: 30px;
+            color: #8e304d;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+        }
+
+        #noBtn {
+            background: #ddd;
+            color: #555;
+            box-shadow: none;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            color: #8b6872;
+        }
+
+        footer .big-heart {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            section {
+                padding: 70px 20px;
+            }
+
+            .timeline::before {
+                left: 10px;
+            }
+
+            .event,
+            .event:nth-child(even),
+            .event:nth-child(odd) {
+                width: 100%;
+                left: 0;
+                text-align: left;
+                padding-left: 40px;
+                padding-right: 0;
+            }
+
+            .event::after,
+            .event:nth-child(even)::after {
+                left: -1px;
+                right: auto;
+            }
+
+            .letter {
+                padding: 30px;
+            }
+
+            .lock-box {
+                padding: 35px 25px;
+            }
+
+            .lock-box h1 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- =========================
+     ÉCRAN CODE SECRET
+========================= -->
+
+<div id="lockScreen">
+
+    <div class="lock-box">
+
+        <div class="lock-icon">
+            🔐
+        </div>
+
+        <h1>Une petite surprise</h1>
+
+        <p>
+            Ce petit site est réservé à une personne très spéciale ❤️
+            <br>
+            Si tu es bien celle à qui je pense
+            tu connais sûrement le code.
+            PS: prénom de notre première enfant
+
+        </p>
+
+        <input
+            type="password"
+            id="passwordInput"
+            placeholder="Entre le code secret ❤️"
+            autocomplete="off"
+        >
+
+        <button id="passwordButton">
+            Ouvrir ma surprise 💌
+        </button>
+
+        <div id="errorMessage"></div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     CONTENU PRINCIPAL
+========================= -->
+
+<div id="mainContent">
+
+    <!-- Cœurs -->
+    <div class="hearts" id="hearts"></div>
+
+
+    <!-- =========================
+         ACCUEIL
+    ========================= -->
+
+    <header class="hero">
+
+        <div class="hero-content">
+
+            <div class="small">
+                Un petit site pour une personne spéciale
+            </div>
+
+            <h1>Pour toi ❤️</h1>
+
+            <p>
+                J'ai créé quelque chose rien que pour toi...
+                <br>
+                Parce que tu mérites bien plus qu'un simple message.
+            </p>
+
+            <a href="#histoire" class="btn">
+                Découvrir ❤️
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         POURQUOI JE T'AIME
+    ========================= -->
+
+    <section id="histoire">
+
+        <div class="section-title">
+
+            <h2>Pourquoi toi ? ❤️</h2>
+
+            <p>
+                Il y a tellement de raisons
+            </p>
+
+        </div>
+
+        <div class="reasons">
+
+            <div class="reason">
+                <div class="emoji">🥰</div>
+                <h3>Ton sourire</h3>
+                <p>
+                    Ton sourire a cette capacité incroyable
+                    de rendre mes journées meilleures,
+                    il chamboule mon coeur.
+                </p>
+            </div>
+
+            <div class="reason">
+                <div class="emoji">💗</div>
+                <h3>Ta personnalité</h3>
+                <p>
+                    J'aime la personne que tu es,
+                    avec toutes tes qualités et tes petits défauts.
+                    PS: tu n'en as pas t'es parfaite !!!!!
+                </p>
+            </div>
+
+            <div class="reason">
+                <div class="emoji">😂</div>
+                <h3>Nos délires</h3>
+                <p>
+                    Même les moments les plus simples deviennent
+                    incroyables quand je les passe à tes côtés.
+                </p>
+            </div>
+
+            <div class="reason">
+                <div class="emoji">🫶</div>
+                <h3>Ta présence</h3>
+                <p>
+                    Juste savoir que tu es là suffit parfois
+                    à rendre tout beaucoup plus facile, ta présence
+                    est la chose la plus réconfortente à mes yeux.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         NOTRE HISTOIRE
+    ========================= -->
+
+    <section>
+
+        <div class="section-title">
+
+            <h2>Notre histoire 💕</h2>
+
+            <p>
+                Quelques-uns de nos souveniiirs
+            </p>
+
+        </div>
+
+        <div class="timeline">
+
+            <div class="event">
+
+                <div class="event-content">
+
+                    <h3>Notre toute première rencontre</h3>
+
+                    <p>
+                        Comment oublier la première fois que
+                        j'ai vu ma futur copine, premier jour
+                        de la rentrée en septembre dans les
+                        couloir de l'école moment innoubliable
+                        quand on y repense, qui aurai pu deviner
+                        que nous terminerions ensemble?? PERSONNE!!
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="event">
+
+                <div class="event-content">
+
+                    <h3>❤️Le début❤️</h3>
+
+                    <p>
+                        Jour de déclarassion:
+                        vendredi 27 sep 2024
+                        en plein cours de monsieur
+                        TRIFUNOVICH !!!! LA FOLIIIIE
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="event">
+
+                <div class="event-content">
+
+                    <h3>Notre meilleur souvenir (d'après moi)</h3>
+
+                    <p>
+                        Meilleur souvenir qui puisse exister
+                        pour moi c'était le jour où nous avons
+                        fait un date au parc à côté de chez toi
+                        c'était vraiment magnifique on a vécu
+                        on a vécu un super moment on a couru
+                        on a fait les fouuufouuuus !!!!
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="event">
+
+                <div class="event-content">
+
+                    <h3>♾️ Aujourd'hui</h3>
+
+                    <p>
+                        Et aujourd'hui notre histoire continue
+                        et continura toujours❤️❤️❤️❤️❤️
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         LETTRE
+    ========================= -->
+
+    <section>
+
+        <div class="section-title">
+
+            <h2>Une petite lettre 💌</h2>
+
+        </div>
+
+        <div class="letter">
+
+            <p>
+                Mon amour,
+            </p>
+
+            <p>
+                Je voulais te faire quelque chose de différent.
+                Quelque chose que tu pourrais garder et relire
+                quand tu en as envie dans tes petit moment de doute.
+            </p>
+
+            <p>
+                Je ne sais pas toujours comment exprimer tout
+                ce que je ressens, mais je veux que tu saches
+                à quel point tu comptes pour moi.
+            </p>
+
+            <p>
+                Merci pour tous les moments qu'on partage,
+                pour les rires, les souvenirs et même les moments
+                plus difficiles qui font partie de notre histoire.
+            </p>
+
+            <p>
+                Je ne sais pas exactement ce que l'avenir nous
+                réserve, mais je sais une chose :
+                je veux continuer à écrire cette histoire avec toi
+                et personne d'autre que toi ma chérie.
+            </p>
+
+            <div class="signature">
+                Je t'aime ❤️
+                <br>
+                <small>— Ton coupin KIVIIINNNNNN</small>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         PETITE QUESTION
+    ========================= -->
+
+    <section class="question">
+
+        <div class="section-title">
+
+            <h2>Une dernière question... 👀</h2>
+
+        </div>
+
+        <div class="question-box">
+
+            <h2>
+                Est-ce que tu m'aimes ? ❤️
+            </h2>
+
+            <div class="buttons">
+
+                <button class="btn" onclick="yes()">
+                    OUI ❤️
+                </button>
+
+                <button class="btn" id="noBtn">
+                    NON
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <footer>
+
+        <div class="big-heart">
+            ❤️❤️❤️❤️❤️
+        </div>
+
+        <p>
+            Fait avec beaucoup d'amour, spécialement pour toi.
+        </p>
+
+        <p>
+            Nous deux ♾️ (Amandine + Kevin)
+        </p>
+
+    </footer>
+
+</div>
+
+
+<script>
+
+    /* =========================
+       CODE SECRET
+    ========================= */
+
+    const correctPassword = "valentine";
+
+    const lockScreen = document.getElementById("lockScreen");
+    const passwordInput = document.getElementById("passwordInput");
+    const passwordButton = document.getElementById("passwordButton");
+    const errorMessage = document.getElementById("errorMessage");
+    const mainContent = document.getElementById("mainContent");
+
+    function checkPassword() {
+
+        const enteredPassword = passwordInput.value.trim().toLowerCase();
+
+        if (enteredPassword === correctPassword) {
+
+            errorMessage.textContent = "Code correct ❤️";
+
+            lockScreen.classList.add("unlocking");
+
+            setTimeout(() => {
+
+                lockScreen.style.display = "none";
+
+                mainContent.classList.add("visible");
+
+                window.scrollTo({
+                    top: 0,
+                    behavior: "instant"
+                });
+
+            }, 700);
+
+        } else {
+
+            errorMessage.textContent =
+                "Hmm... ce n'est pas le bon code 😏❤️";
+
+            passwordInput.value = "";
+
+            passwordInput.focus();
+
+        }
+    }
+
+    passwordButton.addEventListener("click", checkPassword);
+
+    passwordInput.addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter") {
+            checkPassword();
+        }
+
+    });
+
+
+    /* =========================
+       CŒURS
+    ========================= */
+
+    function createHeart() {
+
+        const heart = document.createElement("div");
+
+        heart.classList.add("heart");
+
+        heart.innerHTML = ["❤️", "💗", "💕", "💖", "💘"]
+            [Math.floor(Math.random() * 5)];
+
+        heart.style.left = Math.random() * 100 + "vw";
+
+        heart.style.fontSize =
+            (15 + Math.random() * 25) + "px";
+
+        heart.style.animationDuration =
+            (4 + Math.random() * 5) + "s";
+
+        document
+            .getElementById("hearts")
+            .appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 9000);
+    }
+
+    setInterval(createHeart, 700);
+
+
+    /* =========================
+       BOUTON NON
+    ========================= */
+
+    const noBtn = document.getElementById("noBtn");
+
+    noBtn.addEventListener("mouseover", moveButton);
+
+    noBtn.addEventListener("touchstart", moveButton);
+
+    function moveButton() {
+
+        const maxX =
+            window.innerWidth - noBtn.offsetWidth - 20;
+
+        const maxY =
+            window.innerHeight - noBtn.offsetHeight - 20;
+
+        noBtn.style.position = "fixed";
+
+        noBtn.style.left =
+            Math.random() * maxX + "px";
+
+        noBtn.style.top =
+            Math.random() * maxY + "px";
+    }
+
+
+    /* =========================
+       OUI ❤️
+    ========================= */
+
+    function yes() {
+
+        for (let i = 0; i < 40; i++) {
+            setTimeout(createHeart, i * 50);
+        }
+
+        alert(
+            "Je le savais ❤️❤️\n\n" +
+            "Je t'aime plus que tout. ♾️"
+        );
+    }
+
+</script>
+
+</body>
+</html>
+```
